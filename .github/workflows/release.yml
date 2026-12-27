@@ -3,6 +3,8 @@ name: Release
 on:
   push:
     tags: ["v*"]
+    branches: ["wip/**"]
+    paths: [".github/workflows/release.yml"]
   # Build (but do not publish) when the release workflow itself changes.
   pull_request:
     paths: [".github/workflows/release.yml"]
