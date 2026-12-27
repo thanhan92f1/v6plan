@@ -6,3 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- Library: `Ipv6Prefix` with `u128` arithmetic (containment, sub-prefixes,
+  halves, indices) and `ip6.arpa` zone names, including the 2/4/8 zones of
+  non-nibble prefixes.
+- Library: `free_blocks`, the minimal CIDR list of a prefix minus used
+  prefixes, reporting outside and overlapping entries.
+- Library: plan files (YAML, JSON or TOML) with levels, counts, growth
+  reserves, fixed lengths, names and reserved ranges; `build` derives
+  nibble- or bit-aligned lengths, validates capacity and allocates
+  deterministically (lowest free block first).
+- Property tests (proptest): splits partition the parent, free space is the
+  exact complement of the used space, plan allocations never overlap, stay
+  inside their parent and never touch reserved ranges.
+- CI: rustfmt, clippy, rustdoc, tests on Linux/macOS/Windows, MSRV 1.89 and
+  gitleaks.

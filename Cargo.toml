@@ -1,0 +1,25 @@
+[package]
+name = "v6plan"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+description = "IPv6 addressing plans: deterministic nibble-aligned allocation from YAML/TOML, prefix info with ip6.arpa zones, and free-space listing"
+repository = "https://github.com/thanhan92f1/v6plan"
+readme = "README.md"
+keywords = ["ipv6", "ipam", "subnet", "addressing", "network"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = ["/.github"]
+
+[dependencies]
+serde = { version = "1.0.200", features = ["derive"] }
+serde-saphyr = "3"
+toml = "1"
+
+[dev-dependencies]
+proptest = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
