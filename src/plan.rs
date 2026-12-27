@@ -433,7 +433,9 @@ pub fn build(spec: &PlanSpec) -> Result<Plan, PlanError> {
     }
 
     if diags.has_errors() {
-        return Err(PlanError { diagnostics: diags.0 });
+        return Err(PlanError {
+            diagnostics: diags.0,
+        });
     }
 
     let mut allocations = Vec::new();
@@ -448,7 +450,9 @@ pub fn build(spec: &PlanSpec) -> Result<Plan, PlanError> {
         &mut diags,
     );
     if diags.has_errors() {
-        return Err(PlanError { diagnostics: diags.0 });
+        return Err(PlanError {
+            diagnostics: diags.0,
+        });
     }
     Ok(Plan {
         name: spec.name.clone(),
@@ -669,7 +673,10 @@ mod tests {
             .filter(|a| a.depth == 0)
             .map(|a| a.prefix.to_string())
             .collect();
-        assert_eq!(pops, vec!["2001:db8::/36", "2001:db8:3000::/36", "2001:db8:4000::/36"]);
+        assert_eq!(
+            pops,
+            vec!["2001:db8::/36", "2001:db8:3000::/36", "2001:db8:4000::/36"]
+        );
 
         // A reserved range larger than the blocks is skipped in one jump.
         let mut s = spec("2001:db8::/32", vec![level("site", 2)]);
@@ -686,7 +693,10 @@ mod tests {
         assert!(build(&spec("2001:db8::/32", vec![level("a", 17)])).is_ok());
         // A /60 cannot hold 17 /64s.
         let err = build(&spec("2001:db8::/60", vec![level("vlan", 17)])).unwrap_err();
-        assert!(err.diagnostics.iter().any(|d| d.code == "exhausted"), "{err}");
+        assert!(
+            err.diagnostics.iter().any(|d| d.code == "exhausted"),
+            "{err}"
+        );
         // Explicit length too small for the count.
         let mut l = level("site", 300);
         l.length = Some(40);
@@ -740,7 +750,7 @@ mod tests {
         l.length = Some(32);
         assert!(build(&spec("2001:db8::/32", vec![l])).is_err());
         let mut s = spec("2001:db8::/32", vec![level("a", 1)]);
-        s.reserved = vec![p("2001:db8::/16")];
+        s.reserved = vec![p("2001::/16")];
         assert!(build(&s).is_err());
         // Too many rows.
         let s = spec(
@@ -816,6 +826,10 @@ growth = "25%"
 
         assert!(parse_plan("prefix: 2001:db8::/32\nlevels: []\nbogus: 1\n", false).is_err());
         assert!(parse_plan("prefix: 192.0.2.0/24\nlevels: []\n", false).is_err());
-        assert!(parse_plan("prefix: 2001:db8::/32\nlevels:\n  - {name: a, count: 1, growth: lots}\n", false).is_err());
+        assert!(parse_plan(
+            "prefix: 2001:db8::/32\nlevels:\n  - {name: a, count: 1, growth: lots}\n",
+            false
+        )
+        .is_err());
     }
 }

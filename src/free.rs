@@ -7,7 +7,7 @@ use crate::Ipv6Prefix;
 pub struct FreeSpace {
     /// The largest possible CIDR blocks that are not used, in address order.
     pub free: Vec<Ipv6Prefix>,
-    /// Used prefixes that are not inside the parent (ignored).
+    /// Used prefixes that do not overlap the parent (ignored).
     pub outside: Vec<Ipv6Prefix>,
     /// Pairs of used prefixes that overlap each other.
     pub overlaps: Vec<(Ipv6Prefix, Ipv6Prefix)>,
@@ -24,6 +24,9 @@ pub fn free_blocks(parent: Ipv6Prefix, used: &[Ipv6Prefix]) -> FreeSpace {
     for u in used {
         if parent.contains(u) {
             inside.push(*u);
+        } else if u.contains(&parent) {
+            // Covers the whole parent: everything is used.
+            inside.push(parent);
         } else {
             outside.push(*u);
         }
@@ -94,7 +97,7 @@ mod tests {
     fn everything_used() {
         let r = free_blocks(p("2001:db8::/48"), &[p("2001:db8::/32")]);
         assert!(r.free.is_empty());
-        assert_eq!(strs(&r.outside), vec!["2001:db8::/32"]);
+        assert!(r.outside.is_empty());
         let r = free_blocks(p("2001:db8::/48"), &[p("2001:db8::/48")]);
         assert!(r.free.is_empty());
     }
@@ -102,12 +105,19 @@ mod tests {
     #[test]
     fn first_block_used() {
         let r = free_blocks(p("2001:db8::/32"), &[p("2001:db8::/34")]);
-        assert_eq!(strs(&r.free), vec!["2001:db8:4000::/34", "2001:db8:8000::/33"]);
+        assert_eq!(
+            strs(&r.free),
+            vec!["2001:db8:4000::/34", "2001:db8:8000::/33"]
+        );
     }
 
     #[test]
     fn scattered_allocations() {
-        let used = [p("2001:db8:1::/48"), p("2001:db8:ff::/48"), p("2001:db8:1::/56")];
+        let used = [
+            p("2001:db8:1::/48"),
+            p("2001:db8:ff::/48"),
+            p("2001:db8:1::/56"),
+        ];
         let r = free_blocks(p("2001:db8::/40"), &used);
         assert_eq!(
             strs(&r.free),
@@ -128,7 +138,10 @@ mod tests {
                 "2001:db8:fe::/48",
             ]
         );
-        assert_eq!(r.overlaps, vec![(p("2001:db8:1::/48"), p("2001:db8:1::/56"))]);
+        assert_eq!(
+            r.overlaps,
+            vec![(p("2001:db8:1::/48"), p("2001:db8:1::/56"))]
+        );
     }
 
     #[test]

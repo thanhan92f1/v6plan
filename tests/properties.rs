@@ -31,7 +31,12 @@ fn assert_disjoint(prefixes: &[Ipv6Prefix]) -> Result<(), TestCaseError> {
     let mut sorted = prefixes.to_vec();
     sorted.sort();
     for pair in sorted.windows(2) {
-        prop_assert!(!pair[0].overlaps(&pair[1]), "{} overlaps {}", pair[0], pair[1]);
+        prop_assert!(
+            !pair[0].overlaps(&pair[1]),
+            "{} overlaps {}",
+            pair[0],
+            pair[1]
+        );
     }
     Ok(())
 }

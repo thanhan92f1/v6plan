@@ -169,7 +169,13 @@ impl Ipv6Prefix {
             addr: self.addr | (1u128 << (128 - u32::from(len))),
             len,
         };
-        Some((Ipv6Prefix { addr: self.addr, len }, high))
+        Some((
+            Ipv6Prefix {
+                addr: self.addr,
+                len,
+            },
+            high,
+        ))
     }
 
     /// Index of this prefix among the sub-prefixes of the same length of
@@ -233,7 +239,9 @@ impl FromStr for Ipv6Prefix {
             }
             Err(_) => return Err(PrefixError::Syntax(s.to_string())),
         };
-        let len: u16 = len.parse().map_err(|_| PrefixError::Syntax(s.to_string()))?;
+        let len: u16 = len
+            .parse()
+            .map_err(|_| PrefixError::Syntax(s.to_string()))?;
         let len = u8::try_from(len)
             .ok()
             .filter(|l| *l <= 128)
@@ -302,7 +310,14 @@ mod tests {
             }
             other => panic!("unexpected {other:?}"),
         }
-        for bad in ["2001:db8::", "2001:db8::/", "2001:db8::/+4", "x/32", "/32", "2001:db8::/1000"] {
+        for bad in [
+            "2001:db8::",
+            "2001:db8::/",
+            "2001:db8::/+4",
+            "x/32",
+            "/32",
+            "2001:db8::/1000",
+        ] {
             assert!(bad.parse::<Ipv6Prefix>().is_err(), "{bad}");
         }
     }
@@ -328,7 +343,10 @@ mod tests {
         assert_eq!(host.reverse_zones().len(), 1);
 
         let last = all.subprefix(128, u128::MAX).unwrap();
-        assert_eq!(last.to_string(), "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128");
+        assert_eq!(
+            last.to_string(),
+            "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff/128"
+        );
         assert_eq!(all.subprefix(1, 1).unwrap().to_string(), "8000::/1");
         assert_eq!(all.reverse_zones(), vec!["ip6.arpa.".to_string()]);
     }
@@ -353,12 +371,18 @@ mod tests {
 
         let (lo, hi) = parent.halves().unwrap();
         assert_eq!((lo, hi), (p("2001:db8::/33"), p("2001:db8:8000::/33")));
-        assert_eq!(p("2001:db8::/32").last().to_string(), "2001:db8:ffff:ffff:ffff:ffff:ffff:ffff");
+        assert_eq!(
+            p("2001:db8::/32").last().to_string(),
+            "2001:db8:ffff:ffff:ffff:ffff:ffff:ffff"
+        );
     }
 
     #[test]
     fn reverse_zones() {
-        assert_eq!(p("2001:db8::/32").reverse_zones(), vec!["8.b.d.0.1.0.0.2.ip6.arpa."]);
+        assert_eq!(
+            p("2001:db8::/32").reverse_zones(),
+            vec!["8.b.d.0.1.0.0.2.ip6.arpa."]
+        );
         assert_eq!(
             p("2001:db8:abcd::/48").reverse_zones(),
             vec!["d.c.b.a.8.b.d.0.1.0.0.2.ip6.arpa."]
@@ -370,7 +394,10 @@ mod tests {
         );
         assert_eq!(p("2001:db8::/30").reverse_zones().len(), 4);
         assert_eq!(p("2001:db8::/29").reverse_zones().len(), 8);
-        assert_eq!(p("2001:db8::/29").reverse_zones()[7], "f.b.d.0.1.0.0.2.ip6.arpa.");
+        assert_eq!(
+            p("2001:db8::/29").reverse_zones()[7],
+            "f.b.d.0.1.0.0.2.ip6.arpa."
+        );
         assert!(p("2001:db8::/32").is_nibble_aligned());
         assert!(!p("2001:db8::/31").is_nibble_aligned());
     }
