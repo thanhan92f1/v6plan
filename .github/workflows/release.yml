@@ -25,10 +25,13 @@ jobs:
             os: ubuntu-latest
           - target: aarch64-unknown-linux-musl
             os: ubuntu-24.04-arm
+          # macOS runners are rarely available; cross-compile with zig.
           - target: x86_64-apple-darwin
-            os: macos-latest
+            os: ubuntu-latest
+            zig: true
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: ubuntu-latest
+            zig: true
           - target: x86_64-pc-windows-msvc
             os: windows-latest
     runs-on: ${{ matrix.os }}
@@ -45,10 +48,26 @@ jobs:
           echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
         env:
           TARGET: ${{ matrix.target }}
+      - uses: mlugg/setup-zig@v2
+        if: matrix.zig
+      - uses: taiki-e/install-action@v2
+        if: matrix.zig
+        with:
+          tool: cargo-zigbuild
       - name: Build
-        run: cargo build --release --target ${{ matrix.target }}
+        shell: bash
+        run: |
+          if [ "${{ matrix.zig }}" = "true" ]; then
+            cargo zigbuild --release --target ${{ matrix.target }}
+          else
+            cargo build --release --target ${{ matrix.target }}
+          fi
+      - name: Check the macOS binary format
+        if: matrix.zig
+        shell: bash
+        run: file target/${{ matrix.target }}/release/v6plan | tee /dev/stderr | grep -q Mach-O
       - name: Smoke test
-        if: "!contains(matrix.target, 'x86_64-apple')"
+        if: "!contains(matrix.target, 'apple')"
         shell: bash
         run: |
           exe="target/${{ matrix.target }}/release/$BIN"
