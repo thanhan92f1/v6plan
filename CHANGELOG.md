@@ -23,3 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   inside their parent and never touch reserved ranges.
 - CI: rustfmt, clippy, rustdoc, tests on Linux/macOS/Windows, MSRV 1.89 and
   gitleaks.
+- CLI: `v6plan plan FILE` prints the allocation table as text, CSV, JSON or
+  Markdown (`--depth`, `--deny-warnings`); `v6plan check FILE` validates only.
+- CLI: `v6plan split PREFIX --into LEN [--count N] [--offset N]`,
+  `v6plan info PREFIX` (first/last address, address and /64 and /48 counts,
+  nibble alignment, reverse zones) and `v6plan free PARENT [USED...]
+  [--used-file FILE]`.
+- Example plans (`examples/`) with golden-file tests of the CLI output.

@@ -1,0 +1,113 @@
+{
+  "name": "Example Corp",
+  "prefix": "2001:db8:1234::/48",
+  "levels": [
+    {
+      "name": "site",
+      "length": 52,
+      "count": 3,
+      "reserve": 2,
+      "capacity": 16
+    },
+    {
+      "name": "vlan",
+      "length": 64,
+      "count": 4,
+      "reserve": 0,
+      "capacity": 4096
+    }
+  ],
+  "allocations": [
+    {
+      "path": "hq",
+      "depth": 0,
+      "level": "site",
+      "prefix": "2001:db8:1234::/52"
+    },
+    {
+      "path": "hq/servers",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234::/64"
+    },
+    {
+      "path": "hq/staff",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:1::/64"
+    },
+    {
+      "path": "hq/voice",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:2::/64"
+    },
+    {
+      "path": "hq/guest",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:3::/64"
+    },
+    {
+      "path": "branch-a",
+      "depth": 0,
+      "level": "site",
+      "prefix": "2001:db8:1234:1000::/52"
+    },
+    {
+      "path": "branch-a/servers",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:1000::/64"
+    },
+    {
+      "path": "branch-a/staff",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:1001::/64"
+    },
+    {
+      "path": "branch-a/voice",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:1002::/64"
+    },
+    {
+      "path": "branch-a/guest",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:1003::/64"
+    },
+    {
+      "path": "branch-b",
+      "depth": 0,
+      "level": "site",
+      "prefix": "2001:db8:1234:2000::/52"
+    },
+    {
+      "path": "branch-b/servers",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:2000::/64"
+    },
+    {
+      "path": "branch-b/staff",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:2001::/64"
+    },
+    {
+      "path": "branch-b/voice",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:2002::/64"
+    },
+    {
+      "path": "branch-b/guest",
+      "depth": 1,
+      "level": "vlan",
+      "prefix": "2001:db8:1234:2003::/64"
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,14 @@
+# Example: an enterprise with a /48 and three sites.
+name = "Example Corp"
+prefix = "2001:db8:1234::/48"
+
+[[levels]]
+name = "site"
+count = 3
+growth = "50%"
+names = ["hq", "branch-a", "branch-b"]
+
+[[levels]]
+name = "vlan"
+count = 4
+names = ["servers", "staff", "voice", "guest"]

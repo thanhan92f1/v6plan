@@ -1,0 +1,46 @@
+Example ISP for 2001:db8::/32
+level            length    count   growth     capacity
+region              /36        4        4           16
+pop                 /40        3        2           16
+customer            /48        2        0          256
+
+2001:db8:1000::/36  north
+  2001:db8:1000::/40  north/pop-1
+    2001:db8:1000::/48  north/pop-1/customer-1
+    2001:db8:1001::/48  north/pop-1/customer-2
+  2001:db8:1100::/40  north/pop-2
+    2001:db8:1100::/48  north/pop-2/customer-1
+    2001:db8:1101::/48  north/pop-2/customer-2
+  2001:db8:1200::/40  north/pop-3
+    2001:db8:1200::/48  north/pop-3/customer-1
+    2001:db8:1201::/48  north/pop-3/customer-2
+2001:db8:2000::/36  south
+  2001:db8:2000::/40  south/pop-1
+    2001:db8:2000::/48  south/pop-1/customer-1
+    2001:db8:2001::/48  south/pop-1/customer-2
+  2001:db8:2100::/40  south/pop-2
+    2001:db8:2100::/48  south/pop-2/customer-1
+    2001:db8:2101::/48  south/pop-2/customer-2
+  2001:db8:2200::/40  south/pop-3
+    2001:db8:2200::/48  south/pop-3/customer-1
+    2001:db8:2201::/48  south/pop-3/customer-2
+2001:db8:3000::/36  east
+  2001:db8:3000::/40  east/pop-1
+    2001:db8:3000::/48  east/pop-1/customer-1
+    2001:db8:3001::/48  east/pop-1/customer-2
+  2001:db8:3100::/40  east/pop-2
+    2001:db8:3100::/48  east/pop-2/customer-1
+    2001:db8:3101::/48  east/pop-2/customer-2
+  2001:db8:3200::/40  east/pop-3
+    2001:db8:3200::/48  east/pop-3/customer-1
+    2001:db8:3201::/48  east/pop-3/customer-2
+2001:db8:4000::/36  west
+  2001:db8:4000::/40  west/pop-1
+    2001:db8:4000::/48  west/pop-1/customer-1
+    2001:db8:4001::/48  west/pop-1/customer-2
+  2001:db8:4100::/40  west/pop-2
+    2001:db8:4100::/48  west/pop-2/customer-1
+    2001:db8:4101::/48  west/pop-2/customer-2
+  2001:db8:4200::/40  west/pop-3
+    2001:db8:4200::/48  west/pop-3/customer-1
+    2001:db8:4201::/48  west/pop-3/customer-2

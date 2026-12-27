@@ -9,7 +9,16 @@ table as text, CSV, JSON or Markdown. It also answers the everyday questions:
 how to split a prefix, what the reverse DNS zones of a prefix are, and which
 blocks are still free.
 
-> Status: under development. See the CHANGELOG for what is implemented.
+## Usage
+
+```console
+$ v6plan plan examples/isp.yaml            # allocation table
+$ v6plan split 2001:db8::/32 --into /48 --count 4
+$ v6plan info 2001:db8::/31                 # sizes and ip6.arpa zones
+$ v6plan free 2001:db8::/46 2001:db8::/48     # remaining free blocks
+```
+
+See `examples/isp.yaml` and `examples/enterprise.toml` for plan files.
 
 ## Why
 
