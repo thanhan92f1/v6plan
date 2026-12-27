@@ -150,7 +150,8 @@ fn read_input(path: &Path) -> Result<String, CliError> {
         io::stdin().read_to_string(&mut s)?;
         Ok(s)
     } else {
-        fs::read_to_string(path).map_err(|e| CliError(format!("cannot read {}: {e}", path.display())))
+        fs::read_to_string(path)
+            .map_err(|e| CliError(format!("cannot read {}: {e}", path.display())))
     }
 }
 
@@ -277,7 +278,13 @@ fn cmd_plan(args: &PlanArgs) -> Result<ExitCode, CliError> {
         Format::Csv => {
             writeln!(out, "prefix,level,path")?;
             for a in &rows {
-                writeln!(out, "{},{},{}", a.prefix, csv_field(&a.level), csv_field(&a.path))?;
+                writeln!(
+                    out,
+                    "{},{},{}",
+                    a.prefix,
+                    csv_field(&a.level),
+                    csv_field(&a.path)
+                )?;
             }
             Ok(())
         }
@@ -316,7 +323,11 @@ fn cmd_check(args: &CheckArgs) -> Result<ExitCode, CliError> {
     };
     with_stdout(|out| {
         levels_summary(out, &plan)?;
-        writeln!(out, "{} blocks allocated, plan is valid", plan.allocations.len())
+        writeln!(
+            out,
+            "{} blocks allocated, plan is valid",
+            plan.allocations.len()
+        )
     })?;
     Ok(status(&plan, args.deny_warnings))
 }
@@ -476,7 +487,10 @@ fn cmd_free(args: &FreeArgs) -> Result<ExitCode, CliError> {
     }
     let space = free_blocks(args.parent, &used);
     for p in &space.outside {
-        eprintln!("warning[outside]: {p} is not inside {} and is ignored", args.parent);
+        eprintln!(
+            "warning[outside]: {p} is not inside {} and is ignored",
+            args.parent
+        );
     }
     for (a, b) in &space.overlaps {
         eprintln!("warning[overlap]: allocations {a} and {b} overlap");

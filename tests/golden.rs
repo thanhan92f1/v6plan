@@ -57,7 +57,14 @@ fn isp_text() {
 fn isp_csv_two_levels() {
     check(
         "isp-depth2.csv",
-        &["plan", "examples/isp.yaml", "--format", "csv", "--depth", "2"],
+        &[
+            "plan",
+            "examples/isp.yaml",
+            "--format",
+            "csv",
+            "--depth",
+            "2",
+        ],
     );
 }
 

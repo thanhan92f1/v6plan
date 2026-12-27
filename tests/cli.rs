@@ -36,7 +36,9 @@ fn split_refuses_huge_output_without_count() {
         .code(2)
         .stderr(predicate::str::contains("4294967296 /64 prefixes"));
     v6plan()
-        .args(["split", "::/0", "--into", "/128", "--count", "2", "--format", "json"])
+        .args([
+            "split", "::/0", "--into", "/128", "--count", "2", "--format", "json",
+        ])
         .assert()
         .success()
         .stdout(predicate::str::contains("\"::/128\""))
@@ -58,9 +60,13 @@ fn info_text_and_json() {
         .args(["info", "2001:db8:abcd::/48"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("last address:   2001:db8:abcd:ffff:ffff:ffff:ffff:ffff"))
+        .stdout(predicate::str::contains(
+            "last address:   2001:db8:abcd:ffff:ffff:ffff:ffff:ffff",
+        ))
         .stdout(predicate::str::contains("/64 subnets:    65536"))
-        .stdout(predicate::str::contains("d.c.b.a.8.b.d.0.1.0.0.2.ip6.arpa."));
+        .stdout(predicate::str::contains(
+            "d.c.b.a.8.b.d.0.1.0.0.2.ip6.arpa.",
+        ));
     let out = v6plan()
         .args(["info", "::/0", "--format", "json"])
         .assert()
@@ -107,7 +113,13 @@ fn free_from_file_and_stdin() {
 #[test]
 fn free_warns_about_outside_and_overlap() {
     v6plan()
-        .args(["free", "2001:db8::/47", "2001:db8::/48", "2001:db8::/56", "2001:db9::/48"])
+        .args([
+            "free",
+            "2001:db8::/47",
+            "2001:db8::/48",
+            "2001:db8::/56",
+            "2001:db9::/48",
+        ])
         .assert()
         .code(1)
         .stdout("2001:db8:1::/48\n")
@@ -118,7 +130,14 @@ fn free_warns_about_outside_and_overlap() {
 #[test]
 fn plan_depth_and_check() {
     v6plan()
-        .args(["plan", "examples/isp.yaml", "--depth", "1", "--format", "csv"])
+        .args([
+            "plan",
+            "examples/isp.yaml",
+            "--depth",
+            "1",
+            "--format",
+            "csv",
+        ])
         .assert()
         .success()
         .stdout(
@@ -132,7 +151,9 @@ fn plan_depth_and_check() {
         .args(["check", "examples/enterprise.toml"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("15 blocks allocated, plan is valid"));
+        .stdout(predicate::str::contains(
+            "15 blocks allocated, plan is valid",
+        ));
 }
 
 #[test]
