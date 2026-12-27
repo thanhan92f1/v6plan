@@ -1,0 +1,8 @@
+prefix:         2001:db8::/31
+first address:  2001:db8::
+last address:   2001:db9:ffff:ffff:ffff:ffff:ffff:ffff
+addresses:      158456325028528675187087900672
+/64 subnets:    8589934592
+/48 sites:      131072
+nibble aligned: no
+reverse zones:  8.b.d.0.1.0.0.2.ip6.arpa. 9.b.d.0.1.0.0.2.ip6.arpa.

@@ -11,13 +11,38 @@ keywords = ["ipv6", "ipam", "subnet", "addressing", "network"]
 categories = ["command-line-utilities", "network-programming"]
 exclude = ["/.github"]
 
+[features]
+default = ["cli"]
+# The v6plan binary.
+cli = ["dep:clap", "dep:serde_json"]
+
 [dependencies]
+clap = { version = "4.5", features = ["derive"], optional = true }
 serde = { version = "1.0.200", features = ["derive"] }
+serde_json = { version = "1.0.100", optional = true }
 serde-saphyr = "3"
 toml = "1"
 
 [dev-dependencies]
+assert_cmd = "2.0.16"
+predicates = "3"
 proptest = "1"
+serde_json = "1.0.100"
+
+[[bin]]
+name = "v6plan"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "cli"
+path = "tests/cli.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "golden"
+path = "tests/golden.rs"
+required-features = ["cli"]
 
 [profile.release]
 lto = true

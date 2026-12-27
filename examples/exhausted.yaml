@@ -1,0 +1,6 @@
+# Does not fit: 300 sites need 9 bits, but a /40 below a /32 has only 8.
+prefix: 2001:db8::/32
+levels:
+  - name: site
+    count: 300
+    length: 40

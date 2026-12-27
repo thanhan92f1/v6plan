@@ -1,0 +1,17 @@
+# Example: an ISP with a /32 from its RIR.
+name: Example ISP
+prefix: 2001:db8::/32
+align: nibble
+reserved:
+  - 2001:db8::/40        # infrastructure, loopbacks, point-to-point links
+levels:
+  - name: region
+    count: 4
+    growth: 100%         # room for 4 more regions
+    names: [north, south, east, west]
+  - name: pop
+    count: 3
+    growth: 2
+  - name: customer
+    count: 2
+    length: 48           # a /48 per business customer (RIPE-690)

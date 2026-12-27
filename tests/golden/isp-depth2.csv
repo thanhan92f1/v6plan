@@ -1,0 +1,17 @@
+prefix,level,path
+2001:db8:1000::/36,region,north
+2001:db8:1000::/40,pop,north/pop-1
+2001:db8:1100::/40,pop,north/pop-2
+2001:db8:1200::/40,pop,north/pop-3
+2001:db8:2000::/36,region,south
+2001:db8:2000::/40,pop,south/pop-1
+2001:db8:2100::/40,pop,south/pop-2
+2001:db8:2200::/40,pop,south/pop-3
+2001:db8:3000::/36,region,east
+2001:db8:3000::/40,pop,east/pop-1
+2001:db8:3100::/40,pop,east/pop-2
+2001:db8:3200::/40,pop,east/pop-3
+2001:db8:4000::/36,region,west
+2001:db8:4000::/40,pop,west/pop-1
+2001:db8:4100::/40,pop,west/pop-2
+2001:db8:4200::/40,pop,west/pop-3
